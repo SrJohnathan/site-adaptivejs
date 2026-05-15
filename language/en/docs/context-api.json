@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "create": {
+      "title": "1. Creating a context",
+      "description": "The best approach is to keep only what is necessary in the context: reactive getters and stable actions. That keeps consumption predictable and reduces coupling."
+    },
+    "provider": {
+      "title": "2. Applying the provider",
+      "description": "The provider can live close to the page, the layout or a feature. The important part is to wrap only the tree that really needs that contract."
+    },
+    "contract": {
+      "title": "3. Recommended contract",
+      "description": "Prefer contexts with a stable shape. Instead of spreading mutable and implicit objects, expose a clear reading and action contract."
+    }
+  },
+  "cards": {
+    "whenUse": {
+      "title": "When to use",
+      "description": "Theme, authentication, app preferences and shared services are good candidates. Context reduces prop drilling without hiding the data flow."
+    },
+    "whenAvoid": {
+      "title": "When to avoid",
+      "description": "If the state is local to a small feature, regular props are still better. Context is more useful when the same information needs to cross several layers."
+    }
+  },
+  "next": {
+    "label": "Next page",
+    "title": "Handlers",
+    "description": "After context and signals, the next step is coordinating callbacks between components with an explicit and decoupled contract.",
+    "action": "Go to Handlers"
+  }
+}

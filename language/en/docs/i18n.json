@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "overview": {
+      "title": "1. What the i18n package is for",
+      "description": "`@adaptivejs/i18n` exists to give AdaptiveJS projects a clear and explicit base for locale loading, translation lookup and `html lang` synchronization without hiding where the language files live."
+    },
+    "install": {
+      "title": "2. Installing from npm",
+      "description": "Install the package in the app the same way you install the rest of the public AdaptiveJS packages. In a published project, `@adaptivejs/i18n` is part of the public surface and does not require the app to depend directly on internal packages."
+    },
+    "folder": {
+      "title": "3. Language folder structure",
+      "description": "The package looks for a `language` folder at the project root. Inside it, each locale can be a folder such as `language/en` and `language/pt-br`, or a direct file like `language/en.json`."
+    },
+    "loading": {
+      "title": "4. Loading a locale",
+      "description": "Use `loadLanguage(\"pt-br\")` when you want a specific locale, or `loadProjectLanguages()` to load the whole dictionary map at once. The loader normalizes inputs such as `pt-BR` to `pt-br`."
+    },
+    "runtime": {
+      "title": "5. Runtime defaults and html lang",
+      "description": "The runtime defaults to English. If no locale is provided, `createI18n()` falls back to `en`, and helpers like `getBrowserLanguage()` and `getHtmlLanguage()` also use English as the safe default."
+    },
+    "production": {
+      "title": "6. Production behavior",
+      "description": "In the current version, translation files are still read from the filesystem. That means the `language` folder needs to travel with the deployed app instead of being hidden inside the client bundle."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "sections": {
+    "whatIs": {
+      "title": "What AdaptiveJS is",
+      "description": "AdaptiveJS is an experimental web framework focused on direct SSR, deliberate hydrate, and a runtime that tries to respect the DOM as the primary source of truth. The core idea is not to reproduce the classic global VDOM model, but to build a base where server, client and hydration cooperate in a more explicit, predictable and honest way.",
+      "paragraph1": "In simple terms, AdaptiveJS was born from the desire to explore a path where server HTML is not treated only as a temporary draft that will immediately be rewritten by the client. The framework tries to preserve more of what has already been generated, connect behavior incrementally, and make it clear in the code what is static, what is reactive, and what actually needs to be hydrated.",
+      "paragraph2": "The name Adaptive speaks to that ambition: adapting the runtime to the right context. In some parts, the server should solve everything. In others, a hydrated island is enough. In others, the component can be entirely client-side. Instead of assuming a single rigid model for the entire application, the project tries to give you tools to choose the right mode for each section of the interface.",
+      "paragraph3": "Today the framework is still experimental. That means it already demonstrates strong ideas and already solves real scenarios, but it is still consolidating conventions, refining structural hydration, maturing public API ergonomics and strengthening parts of the developer experience. Even so, there is already a clear technical direction, and that is exactly what makes the project worth following."
+    },
+    "macros": {
+      "title": "The three macros of the framework",
+      "description": "The most important reading of AdaptiveJS starts by understanding its three execution modes: `server`, `hydrate` and `client`. They are not marketing; they are the backbone of the architecture.",
+      "serverTitle": "server",
+      "serverDescription": "The `server` mode prioritizes ready HTML coming from the server. The goal here is to render the page or section with the lowest possible cost on the client. It is ideal when the content is mostly static or when the first visual delivery matters more than immediate interaction.",
+      "hydrateTitle": "hydrate",
+      "hydrateDescription": "The `hydrate` mode is where the most characteristic proposal of the project lives. The server already delivers the HTML, and the client comes in later to reconnect events, refs, dynamic props, handlers and reactive ranges. The goal here is to preserve the existing DOM and avoid a disguised global reconstruction.",
+      "clientTitle": "client",
+      "clientDescription": "The `client` mode still exists because not everything needs to go through SSR or hydrate. Some experiences are purely client-side, and the framework embraces that directly without pretending that section belongs to the same contract as server HTML."
+    },
+    "differences": {
+      "title": "Differences compared with React and Solid",
+      "description": "AdaptiveJS talks to problems similar to React and Solid, but tries to answer them differently in some fundamental decisions.",
+      "paragraph1": "Compared with React, the strongest difference is in the hydration philosophy. React traditionally assumes a broader reconciliation and a worldview where the client reaffirms the tree from the component. AdaptiveJS has been moving toward a more DOM-first model, where the server defines the initial structure better and the client enters more as a behavior linker than as a full reproducer of the interface.",
+      "paragraph2": "Compared with Solid, there is a stronger proximity in the idea of explicit and granular reactivity. Expressions like `() => state()` make the reactive section obvious, and that speaks to the spirit of signals and fine-grained tracking. Even so, AdaptiveJS has a very particular focus on a hydrate contract based on SSR manifest and rebinding real functions, which pushes the architecture toward a more direct conversation between server HTML and client runtime.",
+      "paragraph3": "Another important difference is the intention to make the contract more readable both for humans and for AI. The way the framework separates `dependency.ts`, `styles.css`, pages, hydrated islands and reactive bindings is not only an aesthetic choice. It tries to reduce gray areas and make the project more predictable for maintenance, onboarding and assisted automation."
+    },
+    "hydration": {
+      "title": "How hydration works and why this path was chosen",
+      "description": "AdaptiveJS hydration was pushed toward a more explicit model because the project wanted to move away from the feeling of a hidden global diff whenever possible.",
+      "paragraph1": "The server produces HTML, markers and metadata enough to describe the structure that will be reconnected on the client. Then the runtime uses that material to connect events, refs, handlers, dynamic props and reactive regions without assuming it needs to recreate the entire interface. That step matters because it preserves the existing DOM better and makes it clearer what is being adopted and what is being updated.",
+      "paragraph2": "This path was chosen because the project wanted to face a common discomfort in many stacks directly: saying you are hydrating while still depending too much on structural reconstruction to discover what should happen. In AdaptiveJS, the attempt is to make hydration less magical and more contractual. The server leaves an intentional trace, and the client works from that trace.",
+      "paragraph3": "That choice has a cost. It demands more runtime discipline, more care with ids, markers, scopes and binding, and more rigor to keep SSR and client aligned. But it also brings a strong conceptual advantage: the framework can evolve without hiding its most delicate decisions behind an opaque layer of full reconciliation."
+    },
+    "whenUse": {
+      "title": "When the framework is a good fit",
+      "description": "AdaptiveJS makes more sense when your team cares about real SSR, controlled hydrate and a runtime that allows architectural experimentation without abandoning productivity.",
+      "paragraph1": "It is especially interesting for teams who want to explore a more explicit base for hydrated islands, dashboards, hybrid interfaces between content and behavior, interactive documentation, internal panels, operation consoles and projects where the initial HTML has real value and should not simply be discarded by the client.",
+      "paragraph2": "It is also a good field for people who want to study runtime architecture, reactivity and hydration in depth. The project has practical value, but it also has intellectual value: it helps discuss framework paths with less conformism and more technical curiosity.",
+      "paragraph3": "At the same time, if you need today the most consolidated ecosystem possible, mature libraries for everything and zero tolerance for experimentation, AdaptiveJS may still not be the safest choice for the most critical part of your product. It is under active evolution, and that honesty is part of the proposal."
+    },
+    "state": {
+      "title": "Current state, weak points and project direction",
+      "description": "AdaptiveJS is still experimental, and it is worth saying that without decoration. The proposal is promising, but there are still parts being refined.",
+      "paragraph1": "Among the areas that still tend to improve over time are the maturity of structural hydration in more complex scenarios, the refinement of public APIs, tooling ergonomics, stability of the development flow with linked libraries and the maturation of documentation as a technical product. None of that invalidates the direction of the framework; on the contrary, it shows which fronts are still alive and open for refinement.",
+      "paragraph2": "The good news is that the project no longer feels like a vague idea. There is a clear line connecting runtime, docs, scaffold, global styles, high-performance components and the pursuit of a more coherent hydrate. That matters because experimental projects only survive when they stop being just intention and start building a recognizable technical body.",
+      "paragraph3": "And maybe the most human point of all is this: in the beginning, the project was born largely as a field to demonstrate knowledge, explore architecture and organize runtime ideas. Over time, it stopped being only a technical showcase and started becoming a real open source project. That changes responsibility. When it becomes open source, the code stops speaking only about the author and starts speaking also about maintenance, clarity, collaboration and future."
+    },
+    "step1": {
+      "title": "1. Creating the app",
+      "description": "After understanding the proposal of the framework, the next step is to bootstrap a new app with the convention already aligned."
+    },
+    "step2": {
+      "title": "2. Choosing the global style",
+      "description": "The scaffold accepts one style per project to avoid conflict between TailwindCSS and BeerCSS. If you choose BeerCSS, do not use `@import \"tailwindcss\";` in the same app."
+    },
+    "step3": {
+      "title": "3. Global dependencies",
+      "description": "Use `dependency.ts` when the dependency needs to exist across the entire app, such as visual frameworks, themes and global side effects. Avoid putting component logic there."
+    },
+    "step4": {
+      "title": "4. Your first page",
+      "description": "Pages live in `src/pages`. AdaptiveJS performs direct SSR of the page and then hydrates only what needs client behavior."
+    },
+    "step5": {
+      "title": "5. First hydrated island",
+      "description": "When you want HTML from the server and behavior connected in the browser, use the `'hydrate'` directive. This is the most important case to validate the runtime at the beginning of the project."
+    }
+  }
+}

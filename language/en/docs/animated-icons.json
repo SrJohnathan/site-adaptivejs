@@ -1,0 +1,32 @@
+{
+  "dialog": {
+    "open": "[ open icon dialog ]",
+    "close": "[ close ]",
+    "searchPlaceholder": "Search by name or import",
+    "selected": "selected icon",
+    "results": "results",
+    "empty": "No icons matched this search."
+  },
+  "sections": {
+    "overview": {
+      "title": "1. What this extension is for",
+      "description": "`@adaptivejs/lucide-animation-icons` exists to give AdaptiveJS projects animated action icons without pulling React or Motion React into the application layer. The package is designed for interface moments like theme toggles, action buttons and small feedback interactions."
+    },
+    "install": {
+      "title": "2. Install from npm",
+      "description": "Install the extension like any other AdaptiveJS package. It stays separate from the base runtime because not every project needs animated icons."
+    },
+    "usage": {
+      "title": "3. Use animated icons in hydrated UI",
+      "description": "The icons are meant to be used inside hydrated components. They expose a simple hover behavior by default and also support imperative handles when a screen needs explicit control."
+    },
+    "conversion": {
+      "title": "4. Convert icons from the source repository",
+      "description": "The extension now includes a Node conversion script for the simple Lucide animation pattern. It reads the forked source icons and generates AdaptiveJS components into the extension output."
+    },
+    "manual": {
+      "title": "5. Manual icons and complex cases",
+      "description": "Not every icon can be translated safely by automation. Icons with async timelines, dynamic structure, complex variants or richer transform origin rules should stay as manual ports. Today the package already mixes generated icons with hand-tuned ones like Sun and Moon."
+    }
+  }
+}

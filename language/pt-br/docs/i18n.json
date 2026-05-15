@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "overview": {
+      "title": "1. Para que serve o pacote de i18n",
+      "description": "`@adaptivejs/i18n` existe para dar aos projetos AdaptiveJS uma base clara e explícita para carregamento de locale, busca de tradução e sincronização de `html lang`, sem esconder onde os arquivos de idioma vivem."
+    },
+    "install": {
+      "title": "2. Instalando pelo npm",
+      "description": "Instale o pacote no app do mesmo jeito que você instala os outros pacotes públicos do AdaptiveJS. Em um projeto publicado, `@adaptivejs/i18n` faz parte da superfície pública e não exige que o app dependa diretamente de pacotes internos."
+    },
+    "folder": {
+      "title": "3. Estrutura da pasta language",
+      "description": "O pacote procura uma pasta `language` na raiz do projeto. Dentro dela, cada locale pode ser uma pasta como `language/en` e `language/pt-br`, ou um arquivo direto como `language/en.json`."
+    },
+    "loading": {
+      "title": "4. Carregando um locale",
+      "description": "Use `loadLanguage(\"pt-br\")` quando quiser um locale específico, ou `loadProjectLanguages()` para carregar o mapa inteiro de mensagens de uma vez. O loader normaliza entradas como `pt-BR` para `pt-br`."
+    },
+    "runtime": {
+      "title": "5. Defaults do runtime e html lang",
+      "description": "O runtime assume inglês por padrão. Se nenhum locale for informado, `createI18n()` cai para `en`, e helpers como `getBrowserLanguage()` e `getHtmlLanguage()` também usam inglês como fallback seguro."
+    },
+    "production": {
+      "title": "6. Comportamento em produção",
+      "description": "Na versão atual, os arquivos de tradução ainda são lidos do filesystem. Isso significa que a pasta `language` precisa ir junto com o app publicado, em vez de ficar escondida dentro do bundle cliente."
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "basicSignal": {
+      "title": "1. Signal básico",
+      "description": "`useReactive` devolve getter e setter. O getter dentro de `() => ...` cria tracking explícito no runtime."
+    },
+    "textAndInput": {
+      "title": "2. Texto e input",
+      "description": "Esse é o caso que precisa ser sólido desde cedo: input atualiza signal, signal atualiza texto e o SSR continua preservado."
+    },
+    "dynamicProps": {
+      "title": "3. Props dinâmicas",
+      "description": "O runtime aceita props dinâmicas amplas no hydrate, incluindo `aria-*`, `data-*`, `className`, `style`, `disabled`, `title` e outros atributos normais."
+    },
+    "trackingBoundary": {
+      "title": "4. Quando a reatividade ativa e quando ela não ativa",
+      "description": "A reatividade não nasce só porque existe um `useReactive`. Ela precisa que o getter seja lido dentro de um ponto reativo vivo, como uma closure `() => ...` ou uma árvore que ainda está sendo rastreada.",
+      "paragraph1": "Quando você passa `selectedId()` cedo demais, o que desce para o filho já não é mais um getter reativo. É só o valor atual naquele instante. Isso significa que o filho até recebe o valor certo na primeira renderização, mas perde a ligação viva com o signal.",
+      "paragraph2": "Foi exatamente isso que aconteceu no caso do chat. O clique mudava o estado, mas a `ListVirtual` não reconstruía a parte estrutural do item selecionado, porque a comparação estava baseada em um valor resolvido cedo demais. O runtime não tinha mais um getter para rastrear dentro da árvore virtualizada.",
+      "paragraph3": "Quando você passa `selectedId` em vez de `selectedId()`, o filho continua recebendo a função viva. Aí, quando ele faz `props.selectedId()` dentro da parte reativa da lista, o runtime registra essa leitura e sabe que precisa reexecutar aquela região quando o valor mudar.",
+      "inactiveTitle": "Exemplo em que a reatividade não ativa",
+      "activeTitle": "Exemplo em que a reatividade ativa"
+    },
+    "reactiveUtilities": {
+      "title": "5. Helpers para estados reativos",
+      "description": "Além de `useReactive`, o runtime oferece alguns helpers para efeitos, derivação e agrupamento de updates. Eles ajudam a manter a intenção do código clara e evitam misturar tudo em `useLayoutEffect` ou em setters soltos.",
+      "paragraph1": "`useEffectDep` é a forma mais direta de reagir a dependências explícitas. Ele resolve getters antes de comparar, então funciona bem quando você quer dizer com clareza quais valores devem reexecutar o efeito.",
+      "paragraph2": "`useDOMEffect` é útil quando a dependência real é o documento já pronto. `useClientEffect` deixa explícito que aquele efeito só existe no browser. `batch` agrupa vários setters em um ciclo mais estável. `useMemo` cria um valor derivado reativo sem espalhar recomputação manual pelo componente.",
+      "effectDepTitle": "`useEffectDep` com dependências explícitas",
+      "domEffectTitle": "`useDOMEffect` para pós-DOM pronto",
+      "clientEffectTitle": "`useClientEffect` para browser only",
+      "batchTitle": "`batch` para agrupar updates",
+      "memoTitle": "`useMemo` para valor derivado",
+      "loopBadTitle": "Exemplo que pode travar",
+      "loopBadDescription": "Esse padrão parece inocente, mas ele lê o getter dentro do próprio effect só para comparar antes do set. Se esse effect ficar inscrito nesses signals, ele pode se reagendar em cascata junto com layout, resize ou scroll.",
+      "loopGoodTitle": "Exemplo correto",
+      "loopGoodDescription": "Aqui o effect não lê o getter para comparar. Ele só envia o valor novo para o setter. Como o setter já pode fazer dedupe interno com `Object.is`, você evita autoinscrição desnecessária e reduz o risco de loop reativo."
+    },
+    "componentProps": {
+      "title": "6. Props reativas em componentes criados",
+      "description": "Isso funciona desde que a função continue viva até o elemento final. O componente pode encaminhar a prop reativa; o que ele não deve fazer é executá-la cedo demais."
+    }
+  },
+  "cards": {
+    "recommended": {
+      "title": "Padrão recomendado",
+      "description": "Se a prop precisa continuar reativa, passe a função até o elemento final. É isso que permite ao SSR gerar o valor inicial e ao hydrate religar o getter real."
+    },
+    "avoid": {
+      "title": "Padrão a evitar",
+      "description": "Se o componente chama `prop()` antes de chegar ao DOM final, ele converte a prop reativa em valor estático e o framework perde a chance de manter o binding."
+    }
+  },
+  "next": {
+    "label": "Próxima página",
+    "title": "Context API",
+    "description": "Depois de dominar `useReactive`, o próximo passo natural é compartilhar estado e ações entre componentes sem cair em prop drilling desnecessário.",
+    "action": "Ir para Context API"
+  }
+}

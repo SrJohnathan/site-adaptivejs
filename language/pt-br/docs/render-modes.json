@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "overview": {
+      "title": "1. Entenda o papel de server, hydrate e client",
+      "description": "AdaptiveJS separa modos de renderização para deixar o comportamento explícito. A ideia não é esconder a fronteira entre servidor e cliente, mas tornar essa escolha uma parte natural da arquitetura.",
+      "paragraph1": "Em muitos frameworks, a fronteira entre servidor, hidratação e cliente acaba ficando implícita demais. Isso facilita o começo, mas também gera confusão quando o projeto cresce: fica difícil entender o que roda no servidor, o que reaproveita HTML e o que depende de browser puro. AdaptiveJS tenta evitar isso deixando os modos mais legíveis desde cedo.",
+      "paragraph2": "Na prática, a maioria da UI de AdaptiveJS tende a cair em dois caminhos: SSR puro ou hydrate. O modo client existe, mas é mais específico. E o modo server, embora possa aparecer em .tsx em situações deliberadamente estáticas, foi pensado principalmente para código de servidor, actions e arquivos .ts."
+    },
+    "server": {
+      "title": "2. O papel principal de server",
+      "description": "server é o modo mais ligado à camada de backend do framework.",
+      "paragraph1": "O uso mais natural de server está em server actions, loaders, integrações com banco, chamadas internas, leitura de ambiente e toda lógica que precisa ficar restrita ao servidor. Esse é o lugar onde AdaptiveJS assume uma postura mais direta: código de servidor deve parecer código de servidor.",
+      "paragraph2": "Por isso, server faz mais sentido em arquivos .ts do que em componentes visuais. Ele até pode aparecer em um .tsx quando a intenção é gerar apenas HTML estático e nunca ativar comportamento cliente naquele trecho, mas isso não é o centro do recurso. O centro é a camada de execução de servidor.",
+      "paragraph3": "Se alguém marca um componente como server e espera usar onClick, useReactive ou interação cliente dentro dele, o problema não é exatamente um bug do framework. É uma contradição de intenção: server existe para renderizar e parar, não para ativar depois."
+    },
+    "hydrate": {
+      "title": "3. Quando hydrate é o modo certo",
+      "description": "hydrate é o modo ideal para UI SSR que precisa virar interativa no cliente.",
+      "paragraph1": "Esse é o caminho mais importante do AdaptiveJS para interface. O servidor gera HTML real primeiro, e depois o cliente reaproveita esse HTML para ligar eventos, refs, ranges reativos e updates estruturais. A meta é DOM-first: aproveitar o que já nasceu no SSR, em vez de fingir que tudo começou do zero no cliente.",
+      "paragraph2": "Na prática, é o modo certo para componentes como painéis, formulários, controles reativos, listas interativas e quase toda interface que precisa nascer rápida no servidor e continuar viva no browser. É também o modo em que a identidade do framework fica mais clara."
+    },
+    "client": {
+      "title": "4. Onde client entra",
+      "description": "client existe para partes realmente cliente-first.",
+      "paragraph1": "Nem todo componente precisa nascer no servidor. Existem casos em que a dependência de browser API, canvas, editor rico, gráfico pesado ou widget altamente acoplado ao ambiente cliente justifica um modo client puro. Nesses cenários, tentar forçar hydrate pode mais atrapalhar do que ajudar.",
+      "paragraph2": "Mesmo assim, client não deve virar padrão automático. Em AdaptiveJS, ele é melhor tratado como um modo específico para problemas específicos. Quando hydrate resolve bem, geralmente ele continua sendo a escolha mais equilibrada."
+    },
+    "combinations": {
+      "title": "5. Como os filhos se comportam",
+      "description": "O modo do pai influencia bastante, mas há diferenças importantes quando um filho declara outro modo explicitamente.",
+      "paragraph1": "Um filho normal dentro de um componente hydrate participa do mesmo boundary hidratado. Em outras palavras, ele herda o contexto de ativação do pai sem precisar repetir hydrate em cada arquivo. Isso mantém a árvore mais limpa e combina bem com a ideia de uma ilha maior.",
+      "paragraph2": "Se um filho for client, ele deixa de ser apenas continuação do hydrate do pai e passa a atuar como uma parte cliente-first própria. Se um filho for server, ele pode continuar servindo como bloco estático dentro dessa árvore, mas não deve ser tratado como um pedaço que ainda vai ganhar comportamento cliente depois."
+    },
+    "practical-rule": {
+      "title": "6. Regra prática para escolher sem se perder",
+      "description": "A melhor forma de usar esses modos é reduzir a ambiguidade o mais cedo possível.",
+      "paragraph1": "Use server para actions e lógica de servidor. Use hydrate para UI SSR interativa. Use client para casos realmente cliente-first. Essa regra simples já cobre a maior parte das decisões sem transformar o framework num quebra-cabeça.",
+      "paragraph2": "A longo prazo, isso ajuda muito na manutenção. Em vez de depender de convenções implícitas ou de adivinhar onde a ativação acontece, a equipe passa a ler a intenção direto na arquitetura do componente ou do módulo."
+    }
+  }
+}

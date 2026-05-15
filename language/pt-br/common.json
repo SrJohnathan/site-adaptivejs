@@ -1,0 +1,22 @@
+{
+  "site": {
+    "brand": {
+      "command": "$ adaptivejs",
+      "tagline": "ssr / hydrate / dom-first"
+    },
+    "nav": {
+      "home": "Início",
+      "getStart": "Começar",
+      "renderModes": "Render Modes",
+      "reactivity": "Reatividade",
+      "contextApi": "Context API",
+      "handlers": "Handlers",
+      "i18n": "i18n",
+      "animatedIcons": "Ícones Animados",
+      "github": "GitHub"
+    },
+    "actions": {
+      "github": "[ github ]"
+    }
+  }
+}

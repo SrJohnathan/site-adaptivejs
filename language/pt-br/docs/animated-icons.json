@@ -1,0 +1,32 @@
+{
+  "dialog": {
+    "open": "[ abrir vitrine de ícones ]",
+    "close": "[ fechar ]",
+    "searchPlaceholder": "Buscar por nome ou import",
+    "selected": "ícone selecionado",
+    "results": "resultados",
+    "empty": "Nenhum ícone correspondeu a esta busca."
+  },
+  "sections": {
+    "overview": {
+      "title": "1. Para que serve esta extensão",
+      "description": "`@adaptivejs/lucide-animation-icons` existe para dar aos projetos AdaptiveJS uma base de ícones animados para ações, toggles e pequenos feedbacks visuais, sem empurrar React ou Motion React para a camada da aplicação."
+    },
+    "install": {
+      "title": "2. Instalar pelo npm",
+      "description": "Instale a extensão como qualquer outro pacote do ecossistema AdaptiveJS. Ela fica separada da base porque nem todo projeto precisa desse tipo de UI animada."
+    },
+    "usage": {
+      "title": "3. Usar ícones animados em UI hidratada",
+      "description": "Os ícones foram pensados para componentes hidratados. Por padrão eles já animam no hover, mas também expõem handle imperativo quando a tela precisa controlar a animação explicitamente."
+    },
+    "conversion": {
+      "title": "4. Converter ícones do repositório de origem",
+      "description": "A extensão agora inclui um script Node para converter o padrão simples dos ícones animados Lucide. Ele lê o forkado de origem e gera componentes AdaptiveJS dentro da própria extensão."
+    },
+    "manual": {
+      "title": "5. Ícones manuais e casos complexos",
+      "description": "Nem todo ícone pode ser traduzido com segurança por automação. Casos com timeline assíncrona, estrutura dinâmica, variants mais ricas ou transform origin mais delicado devem continuar como portas manuais. Hoje a extensão já mistura ícones gerados com portas ajustadas à mão, como Sun e Moon."
+    }
+  }
+}

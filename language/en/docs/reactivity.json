@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "basicSignal": {
+      "title": "1. Basic signal",
+      "description": "`useReactive` returns a getter and a setter. The getter inside `() => ...` creates explicit tracking in the runtime."
+    },
+    "textAndInput": {
+      "title": "2. Text and input",
+      "description": "This is the case that needs to be solid early: input updates signal, signal updates text, and SSR stays preserved."
+    },
+    "dynamicProps": {
+      "title": "3. Dynamic props",
+      "description": "The runtime accepts broad dynamic props during hydrate, including `aria-*`, `data-*`, `className`, `style`, `disabled`, `title` and other regular attributes."
+    },
+    "trackingBoundary": {
+      "title": "4. When reactivity activates and when it does not",
+      "description": "Reactivity does not exist just because there is a `useReactive`. The getter still needs to be read inside a live reactive point, such as a `() => ...` closure or a tree that is still being tracked.",
+      "paragraph1": "When you pass `selectedId()` too early, what reaches the child is no longer a reactive getter. It is only the current value at that moment. That means the child receives the correct value for the first render, but it loses the live connection to the signal.",
+      "paragraph2": "That is exactly what happened in the chat case. The click updated the state, but `ListVirtual` did not rebuild the structural part of the selected item because the comparison was based on a value resolved too early. The runtime no longer had a getter to track inside the virtualized tree.",
+      "paragraph3": "When you pass `selectedId` instead of `selectedId()`, the child keeps receiving the live function. Then, when it calls `props.selectedId()` inside the reactive part of the list, the runtime registers that read and knows it must re-execute that region when the value changes.",
+      "inactiveTitle": "Example where reactivity does not activate",
+      "activeTitle": "Example where reactivity activates"
+    },
+    "reactiveUtilities": {
+      "title": "5. Helpers around reactive state",
+      "description": "Beyond `useReactive`, the runtime also exposes helpers for effects, derivation and grouped updates. They help keep the code intention explicit instead of pushing everything into `useLayoutEffect` or loose setters.",
+      "paragraph1": "`useEffectDep` is the most direct way to react to explicit dependencies. It resolves getters before comparing, so it works well when you want to state clearly which values should re-run the effect.",
+      "paragraph2": "`useDOMEffect` is useful when the real dependency is the document being ready. `useClientEffect` makes it explicit that the effect only exists in the browser. `batch` groups multiple setters into a more stable cycle. `useMemo` creates a reactive derived value without spreading manual recomputation through the component.",
+      "effectDepTitle": "`useEffectDep` with explicit dependencies",
+      "domEffectTitle": "`useDOMEffect` for post-DOM readiness",
+      "clientEffectTitle": "`useClientEffect` for browser-only work",
+      "batchTitle": "`batch` for grouped updates",
+      "memoTitle": "`useMemo` for derived values",
+      "loopBadTitle": "Example that can freeze",
+      "loopBadDescription": "This pattern looks harmless, but it reads the getter inside the same effect only to compare before setting. If that effect becomes subscribed to those signals, it can reschedule itself in a cascade together with layout, resize or scroll.",
+      "loopGoodTitle": "Correct example",
+      "loopGoodDescription": "Here the effect does not read the getter just to compare. It only sends the new value to the setter. Since the setter can already dedupe internally with `Object.is`, you avoid unnecessary self-subscription and reduce the risk of reactive loops."
+    },
+    "componentProps": {
+      "title": "6. Reactive props in user components",
+      "description": "This works as long as the function stays alive until the final element. The component can forward the reactive prop; what it should not do is execute it too early."
+    }
+  },
+  "cards": {
+    "recommended": {
+      "title": "Recommended pattern",
+      "description": "If the prop needs to stay reactive, pass the function down to the final element. That is what allows SSR to emit the initial value and hydrate to reconnect the real getter."
+    },
+    "avoid": {
+      "title": "Pattern to avoid",
+      "description": "If the component calls `prop()` before reaching the final DOM element, it turns the reactive prop into a static value and the framework loses the chance to keep the binding."
+    }
+  },
+  "next": {
+    "label": "Next page",
+    "title": "Context API",
+    "description": "After mastering `useReactive`, the next natural step is sharing state and actions between components without falling into unnecessary prop drilling.",
+    "action": "Go to Context API"
+  }
+}

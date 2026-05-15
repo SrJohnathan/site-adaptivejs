@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "publishListen": {
+      "title": "1. Publicar e ouvir",
+      "description": "`useHandler` cria a função de dispatch. `createHandler` registra um callback dentro do escopo do componente atual. O runtime limpa esse binding quando o componente sai da árvore."
+    },
+    "localState": {
+      "title": "2. Atualizando estado local",
+      "description": "Handlers combinam muito bem com `useReactive`. O componente ouvinte continua dono do próprio estado, mas recebe sinais de outros pontos da interface."
+    },
+    "typedPayload": {
+      "title": "3. Payload tipado",
+      "description": "Quando o evento precisa carregar dados, use um tipo claro para o payload. Isso deixa a comunicação entre componentes mais segura e autoexplicativa."
+    },
+    "ids": {
+      "title": "4. Convenção de ids",
+      "description": "Prefira ids semânticos e estáveis, normalmente com namespace por domínio. Isso evita colisão e torna o fluxo fácil de rastrear durante manutenção e debug."
+    }
+  },
+  "cards": {
+    "whenUse": {
+      "title": "Quando usar",
+      "description": "Toasts, dialog service, notificações, ações globais de UI e pequenas pontes entre ilhas hidratadas são casos ótimos para handlers."
+    },
+    "whenAvoid": {
+      "title": "Quando evitar",
+      "description": "Se a relação entre componentes é direta e local, props normais continuam melhores. Handler é mais útil quando você quer desacoplamento leve, não um fluxo escondido."
+    }
+  }
+}

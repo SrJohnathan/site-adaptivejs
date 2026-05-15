@@ -1,0 +1,27 @@
+{
+  "name": "site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/@adaptivejs/ci/dist/index.js dev .",
+    "build": "node ./node_modules/@adaptivejs/ci/dist/index.js build .",
+    "preview": "node ./node_modules/@adaptivejs/ci/dist/index.js preview .",
+    "start": "node ./node_modules/@adaptivejs/ci/dist/index.js start .",
+    "typecheck": "node ./node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@adaptivejs/adapter-nitro": "file:../../adaptivejs/packages/adapter-nitro",
+    "@adaptivejs/ci": "file:../../adaptivejs/packages/ci",
+    "@adaptivejs/i18n": "file:../../adaptivejs/extension/i18n",
+    "@adaptivejs/lucide-animation-icons": "file:../../adaptivejs/extension/lucide-animation-icons",
+    "@adaptivejs/web": "file:../../adaptivejs/packages/web",
+    "prismjs": "^1.30.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.7",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

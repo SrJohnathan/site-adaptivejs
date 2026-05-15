@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "overview": {
+      "title": "1. Understand the role of server, hydrate and client",
+      "description": "AdaptiveJS separates rendering modes to make behavior explicit. The goal is not to hide the boundary between server and client, but to turn that decision into a natural part of the architecture.",
+      "paragraph1": "In many frameworks, the boundary between server, hydration and client becomes too implicit. That makes the first steps easier, but it also creates confusion as the project grows: it becomes hard to understand what runs on the server, what reuses HTML, and what depends on pure browser execution. AdaptiveJS tries to avoid that by keeping the modes readable from the start.",
+      "paragraph2": "In practice, most AdaptiveJS UI tends to fall into two paths: pure SSR or hydrate. Client exists, but it is more specific. And server, while it can appear in .tsx for deliberately static output, was designed mainly for server code, actions and .ts files."
+    },
+    "server": {
+      "title": "2. The main role of server",
+      "description": "server is the mode most closely tied to the backend layer of the framework.",
+      "paragraph1": "The most natural use of server is in server actions, loaders, database integrations, internal calls, environment access and any logic that must remain restricted to the server. This is where AdaptiveJS takes a more direct stance: server code should look like server code.",
+      "paragraph2": "Because of that, server makes more sense in .ts files than in visual components. It can still appear in a .tsx file when the intent is to produce purely static HTML and never activate client behavior in that subtree, but that is not the center of the feature. The center is the server execution layer.",
+      "paragraph3": "If someone marks a component as server and expects to use onClick, useReactive or client interaction inside it, that is not really a framework bug. It is a mismatch of intent: server exists to render and stop, not to activate later."
+    },
+    "hydrate": {
+      "title": "3. When hydrate is the right mode",
+      "description": "hydrate is the ideal mode for SSR UI that must become interactive on the client.",
+      "paragraph1": "This is the most important path for AdaptiveJS interface work. The server produces real HTML first, and then the client reuses that HTML to attach events, refs, reactive ranges and structural updates. The goal is DOM-first behavior: reuse what was already born on the server instead of pretending everything starts from scratch in the client.",
+      "paragraph2": "In practice, this is the right mode for panels, forms, reactive controls, interactive lists and almost any interface that should start fast on the server and continue alive in the browser. It is also the mode where the framework identity becomes clearest."
+    },
+    "client": {
+      "title": "4. Where client fits",
+      "description": "client exists for parts that are truly client-first.",
+      "paragraph1": "Not every component needs to begin on the server. There are cases where browser APIs, canvas, rich editors, heavy charts or widgets tightly coupled to the client environment justify a pure client mode. In those scenarios, forcing hydrate can create more friction than value.",
+      "paragraph2": "Even so, client should not become the automatic default. In AdaptiveJS, it works best as a specific mode for specific problems. When hydrate solves the job well, it usually remains the more balanced choice."
+    },
+    "combinations": {
+      "title": "5. How children behave",
+      "description": "The parent mode influences a lot, but there are important differences when a child declares another mode explicitly.",
+      "paragraph1": "A normal child inside a hydrate component participates in the same hydrated boundary. In other words, it inherits the activation context from the parent without needing to repeat hydrate in every file. That keeps the tree cleaner and matches the idea of a larger island.",
+      "paragraph2": "If a child is client, it stops being just a continuation of the parent hydrate boundary and becomes its own client-first part. If a child is server, it can still work as a static block inside that tree, but it should not be treated as something that will later gain client behavior."
+    },
+    "practical-rule": {
+      "title": "6. A practical rule that avoids confusion",
+      "description": "The best way to use these modes is to reduce ambiguity as early as possible.",
+      "paragraph1": "Use server for actions and server logic. Use hydrate for interactive SSR UI. Use client for truly client-first cases. This simple rule already covers most decisions without turning the framework into a puzzle.",
+      "paragraph2": "Over time, this helps a lot with maintenance. Instead of relying on implicit conventions or guessing where activation happens, the team can read the intent directly from the component or module architecture."
+    }
+  }
+}

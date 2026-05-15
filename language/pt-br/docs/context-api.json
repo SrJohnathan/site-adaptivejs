@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "create": {
+      "title": "1. Criando um contexto",
+      "description": "O ideal é o contexto carregar o mínimo necessário: getters reativos e ações estáveis. Isso deixa o consumo previsível e reduz acoplamento."
+    },
+    "provider": {
+      "title": "2. Aplicando o provider",
+      "description": "O provider pode viver perto da página, do layout ou de uma feature. O importante é envolver só a parte da árvore que realmente precisa daquele contrato."
+    },
+    "contract": {
+      "title": "3. Contrato recomendado",
+      "description": "Prefira contextos com forma estável. Em vez de espalhar objetos mutáveis e implícitos, exponha um contrato claro de leitura e ação."
+    }
+  },
+  "cards": {
+    "whenUse": {
+      "title": "Quando usar",
+      "description": "Tema, autenticação, preferências de app e serviços compartilhados são bons candidatos. O contexto reduz prop drilling sem esconder o fluxo de dados."
+    },
+    "whenAvoid": {
+      "title": "Quando evitar",
+      "description": "Se o estado é local de uma feature pequena, props normais continuam melhores. Contexto é mais útil quando a mesma informação precisa atravessar várias camadas."
+    }
+  },
+  "next": {
+    "label": "Próxima página",
+    "title": "Handlers",
+    "description": "Depois de contexto e signals, o próximo passo é coordenar callbacks entre componentes com um contrato explícito e desacoplado.",
+    "action": "Ir para Handlers"
+  }
+}
