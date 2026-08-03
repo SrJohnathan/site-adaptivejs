@@ -10,7 +10,7 @@
   "sections": {
     "overview": {
       "title": "1. Para que serve esta extensão",
-      "description": "`@adaptivejs/lucide-animation-icons` existe para dar aos projetos AdaptiveJS uma base de ícones animados para ações, toggles e pequenos feedbacks visuais, sem empurrar React ou Motion React para a camada da aplicação."
+      "description": "`@adaptive-js/lucide-animation-icons` existe para dar aos projetos AdaptiveJS uma base de ícones animados para ações, toggles e pequenos feedbacks visuais, sem empurrar React ou Motion React para a camada da aplicação."
     },
     "install": {
       "title": "2. Instalar pelo npm",

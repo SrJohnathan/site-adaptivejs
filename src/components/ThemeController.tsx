@@ -1,7 +1,7 @@
 'hydrate'
 
-import { MoonIcon, SunIcon } from "@adaptivejs/lucide-animation-icons";
-import { useLayoutEffect, useReactive } from "@adaptivejs/web";
+import { MoonIcon, SunIcon } from "@adaptive-js/lucide-animation-icons";
+import { useLayoutEffect, useReactive } from "@adaptive-js/web";
 
 type ThemeMode = "light" | "dark";
 

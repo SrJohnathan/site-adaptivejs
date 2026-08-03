@@ -30,7 +30,7 @@ const pageCode = `export default function HomePage() {
 
 const hydrateCode = `'hydrate'
 
-import { useReactive } from "@adaptivejs/web";
+import { useReactive } from "@adaptive-js/web";
 
 export function CounterIsland() {
   const [count, setCount] = useReactive(0);

@@ -4,11 +4,11 @@ import { DocsLayout } from "../components/DocsLayout.js";
 import { DocsSection } from "../components/DocsSection.js";
 import { useSiteI18n } from "../i18n.js";
 
-const installCode = `npm install @adaptivejs/lucide-animation-icons`;
+const installCode = `npm install @adaptive-js/lucide-animation-icons`;
 
 const usageCode = `'hydrate';
 
-import { MoonIcon, SunIcon, LogInIcon } from "@adaptivejs/lucide-animation-icons";
+import { MoonIcon, SunIcon, LogInIcon } from "@adaptive-js/lucide-animation-icons";
 
 export function HeaderActions() {
   return (

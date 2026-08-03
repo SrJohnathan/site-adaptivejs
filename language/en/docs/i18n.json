@@ -2,11 +2,11 @@
   "sections": {
     "overview": {
       "title": "1. What the i18n package is for",
-      "description": "`@adaptivejs/i18n` exists to give AdaptiveJS projects a clear and explicit base for locale loading, translation lookup and `html lang` synchronization without hiding where the language files live."
+      "description": "`@adaptive-js/i18n` exists to give AdaptiveJS projects a clear and explicit base for locale loading, translation lookup and `html lang` synchronization without hiding where the language files live."
     },
     "install": {
       "title": "2. Installing from npm",
-      "description": "Install the package in the app the same way you install the rest of the public AdaptiveJS packages. In a published project, `@adaptivejs/i18n` is part of the public surface and does not require the app to depend directly on internal packages."
+      "description": "Install the package in the app the same way you install the rest of the public AdaptiveJS packages. In a published project, `@adaptive-js/i18n` is part of the public surface and does not require the app to depend directly on internal packages."
     },
     "folder": {
       "title": "3. Language folder structure",

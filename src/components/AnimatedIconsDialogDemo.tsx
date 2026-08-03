@@ -6,8 +6,8 @@ import {
   LogInIcon,
   MoonIcon,
   SunIcon
-} from "@adaptivejs/lucide-animation-icons";
-import { useLayoutEffect, useReactive, useRef } from "@adaptivejs/web";
+} from "@adaptive-js/lucide-animation-icons";
+import { useLayoutEffect, useReactive, useRef } from "@adaptive-js/web";
 
 type IconEntry = {
   id: string;
@@ -213,7 +213,7 @@ export function AnimatedIconsDialogDemo(props: AnimatedIconsDialogDemoProps) {
                   </div>
                   <div className="grid gap-2 text-sm leading-7 text-[var(--site-text-soft)]">
                     <span className="text-lg font-semibold text-[var(--site-text)]">{selectedIcon().name}</span>
-                    <code className="site-inline-code">import {"{ "}{selectedIcon().importName}{" }"} from "@adaptivejs/lucide-animation-icons"</code>
+                    <code className="site-inline-code">import {"{ "}{selectedIcon().importName}{" }"} from "@adaptive-js/lucide-animation-icons"</code>
                     <p>{selectedIcon().notes}</p>
                   </div>
                 </aside>

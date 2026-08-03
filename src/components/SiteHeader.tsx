@@ -1,4 +1,4 @@
-import { LogInIcon } from "@adaptivejs/lucide-animation-icons";
+import { LogInIcon } from "@adaptive-js/lucide-animation-icons";
 import { ThemeController } from "./ThemeController.js";
 import { useSiteI18n } from "../i18n.js";
 

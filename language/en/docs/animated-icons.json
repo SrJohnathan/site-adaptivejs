@@ -10,7 +10,7 @@
   "sections": {
     "overview": {
       "title": "1. What this extension is for",
-      "description": "`@adaptivejs/lucide-animation-icons` exists to give AdaptiveJS projects animated action icons without pulling React or Motion React into the application layer. The package is designed for interface moments like theme toggles, action buttons and small feedback interactions."
+      "description": "`@adaptive-js/lucide-animation-icons` exists to give AdaptiveJS projects animated action icons without pulling React or Motion React into the application layer. The package is designed for interface moments like theme toggles, action buttons and small feedback interactions."
     },
     "install": {
       "title": "2. Install from npm",

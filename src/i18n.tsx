@@ -1,5 +1,5 @@
-import { createI18n, normalizeLocale } from "@adaptivejs/i18n";
-import { loadProjectLanguages } from "@adaptivejs/i18n/loader";
+import { createI18n, normalizeLocale } from "@adaptive-js/i18n";
+import { loadProjectLanguages } from "@adaptive-js/i18n/loader";
 
 export type SiteLocale = "en" | "pt-br";
 

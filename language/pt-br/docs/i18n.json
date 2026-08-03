@@ -2,11 +2,11 @@
   "sections": {
     "overview": {
       "title": "1. Para que serve o pacote de i18n",
-      "description": "`@adaptivejs/i18n` existe para dar aos projetos AdaptiveJS uma base clara e explícita para carregamento de locale, busca de tradução e sincronização de `html lang`, sem esconder onde os arquivos de idioma vivem."
+      "description": "`@adaptive-js/i18n` existe para dar aos projetos AdaptiveJS uma base clara e explícita para carregamento de locale, busca de tradução e sincronização de `html lang`, sem esconder onde os arquivos de idioma vivem."
     },
     "install": {
       "title": "2. Instalando pelo npm",
-      "description": "Instale o pacote no app do mesmo jeito que você instala os outros pacotes públicos do AdaptiveJS. Em um projeto publicado, `@adaptivejs/i18n` faz parte da superfície pública e não exige que o app dependa diretamente de pacotes internos."
+      "description": "Instale o pacote no app do mesmo jeito que você instala os outros pacotes públicos do AdaptiveJS. Em um projeto publicado, `@adaptive-js/i18n` faz parte da superfície pública e não exige que o app dependa diretamente de pacotes internos."
     },
     "folder": {
       "title": "3. Estrutura da pasta language",

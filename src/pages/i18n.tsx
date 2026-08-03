@@ -14,10 +14,10 @@ const folderCode = `my-app/
       docs/
         get-start.json`;
 
-const installCode = `npm install @adaptivejs/i18n`;
+const installCode = `npm install @adaptive-js/i18n`;
 
-const loadCode = `import { createI18n, getBrowserLanguage } from "@adaptivejs/i18n";
-import { loadLanguage } from "@adaptivejs/i18n/loader";
+const loadCode = `import { createI18n, getBrowserLanguage } from "@adaptive-js/i18n";
+import { loadLanguage } from "@adaptive-js/i18n/loader";
 
 const browserLocale = getBrowserLanguage();
 
@@ -30,7 +30,7 @@ const { I18nProvider, useI18n } = createI18n({
   fallbackLocale: "en"
 });`;
 
-const htmlLangCode = `import { getHtmlLanguage, setHtmlLanguage, useHtmlLanguage } from "@adaptivejs/i18n";
+const htmlLangCode = `import { getHtmlLanguage, setHtmlLanguage, useHtmlLanguage } from "@adaptive-js/i18n";
 
 setHtmlLanguage("pt-br");
 

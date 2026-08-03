@@ -3,7 +3,7 @@ import { DocsLayout } from "../components/DocsLayout.js";
 import { DocsSection } from "../components/DocsSection.js";
 import { useSiteI18n } from "../i18n.js";
 
-const basicSignalCode = `import { useReactive } from "@adaptivejs/web";
+const basicSignalCode = `import { useReactive } from "@adaptive-js/web";
 
 export function Counter() {
   const [count, setCount] = useReactive(0);
@@ -18,7 +18,7 @@ export function Counter() {
   );
 }`;
 
-const inputCode = `import { useReactive } from "@adaptivejs/web";
+const inputCode = `import { useReactive } from "@adaptive-js/web";
 
 export function SearchBox() {
   const [query, setQuery] = useReactive("");
@@ -107,7 +107,7 @@ function ChatSidebar(props: {
   );
 }`;
 
-const effectDepCode = `import { useEffectDep, useReactive } from "@adaptivejs/web";
+const effectDepCode = `import { useEffectDep, useReactive } from "@adaptive-js/web";
 
 export function SearchBox() {
   const [query, setQuery] = useReactive("");
@@ -124,7 +124,7 @@ export function SearchBox() {
   );
 }`;
 
-const domEffectCode = `import { useDOMEffect } from "@adaptivejs/web";
+const domEffectCode = `import { useDOMEffect } from "@adaptive-js/web";
 
 export function AppBoot() {
   useDOMEffect(() => {
@@ -134,7 +134,7 @@ export function AppBoot() {
   return <div>Booting runtime...</div>;
 }`;
 
-const clientEffectCode = `import { useClientEffect, useReactive } from "@adaptivejs/web";
+const clientEffectCode = `import { useClientEffect, useReactive } from "@adaptive-js/web";
 
 export function ThemeSync() {
   const [theme, setTheme] = useReactive("light");
@@ -150,7 +150,7 @@ export function ThemeSync() {
   );
 }`;
 
-const batchCode = `import { batch, useReactive } from "@adaptivejs/web";
+const batchCode = `import { batch, useReactive } from "@adaptive-js/web";
 
 export function ProfilePanel() {
   const [name, setName] = useReactive("Antonio");
@@ -166,7 +166,7 @@ export function ProfilePanel() {
   return <button onClick={applyPreset}>Apply preset</button>;
 }`;
 
-const memoCode = `import { useMemo, useReactive } from "@adaptivejs/web";
+const memoCode = `import { useMemo, useReactive } from "@adaptive-js/web";
 
 export function InvoiceSummary() {
   const [price, setPrice] = useReactive(120);

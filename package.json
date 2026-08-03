@@ -3,18 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node ./node_modules/@adaptivejs/ci/dist/index.js dev .",
-    "build": "node ./node_modules/@adaptivejs/ci/dist/index.js build .",
-    "preview": "node ./node_modules/@adaptivejs/ci/dist/index.js preview .",
-    "start": "node ./node_modules/@adaptivejs/ci/dist/index.js start .",
+    "dev": "node ./node_modules/@adaptive-js/ci/dist/index.js dev .",
+    "build": "node ./node_modules/@adaptive-js/ci/dist/index.js build .",
+    "preview": "node ./node_modules/@adaptive-js/ci/dist/index.js preview .",
+    "start": "node ./node_modules/@adaptive-js/ci/dist/index.js start .",
     "typecheck": "node ./node_modules/typescript/bin/tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@adaptivejs/adapter-nitro": "file:../../adaptivejs/packages/adapter-nitro",
-    "@adaptivejs/ci": "file:../../adaptivejs/packages/ci",
-    "@adaptivejs/i18n": "file:../../adaptivejs/extension/i18n",
-    "@adaptivejs/lucide-animation-icons": "file:../../adaptivejs/extension/lucide-animation-icons",
-    "@adaptivejs/web": "file:../../adaptivejs/packages/web",
+    "@adaptive-js/adapter-nitro": "file:../../adaptivejs/packages/adapter-nitro",
+    "@adaptive-js/ci": "file:../../adaptivejs/packages/ci",
+    "@adaptive-js/i18n": "file:../../adaptivejs/extension/i18n",
+    "@adaptive-js/lucide-animation-icons": "file:../../adaptivejs/extension/lucide-animation-icons",
+    "@adaptive-js/web": "file:../../adaptivejs/packages/web",
     "prismjs": "^1.30.0"
   },
   "devDependencies": {

@@ -5,7 +5,7 @@ import { useSiteI18n } from "../i18n.js";
 
 const basicHandlerCode = `'hydrate'
 
-import { createHandler, useHandler } from "@adaptivejs/web";
+import { createHandler, useHandler } from "@adaptive-js/web";
 
 export function SaveButton() {
   const notifySaved = useHandler<{ id: string }>("document:saved");
@@ -27,7 +27,7 @@ export function SaveToast() {
 
 const scopedCode = `'hydrate'
 
-import { createHandler, useReactive } from "@adaptivejs/web";
+import { createHandler, useReactive } from "@adaptive-js/web";
 
 export function NotificationsPanel() {
   const [lastMessage, setLastMessage] = useReactive("Nothing yet");

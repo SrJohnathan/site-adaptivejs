@@ -3,7 +3,7 @@ import { DocsLayout } from "../components/DocsLayout.js";
 import { DocsSection } from "../components/DocsSection.js";
 import { useSiteI18n } from "../i18n.js";
 
-const basicContextCode = `import { createContext, useContext, useReactive } from "@adaptivejs/web";
+const basicContextCode = `import { createContext, useContext, useReactive } from "@adaptive-js/web";
 
 const ThemeContext = createContext<{
   isDark: () => boolean;

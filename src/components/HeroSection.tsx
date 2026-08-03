@@ -3,7 +3,7 @@ import { SignalColumns } from "./SignalColumns.js";
 
 const handlersSnippet = `'hydrate'
 
-import { createHandler, useHandler } from "@adaptivejs/web";
+import { createHandler, useHandler } from "@adaptive-js/web";
 
 export function SaveButton() {
   const notifySaved = useHandler<{ id: string }>("document:saved");
